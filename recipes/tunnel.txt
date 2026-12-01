@@ -13,6 +13,11 @@ v2fly:perplexity
 # pages.dev уже приходит из itdog, подсети Cloudflare целиком не берём (Discord).
 workers.dev
 
+# Miro: сам закрывает доступ из РФ (санкции, 403 от CloudFront).
+miro.com
+mirostatic.com
+realtimeboard.com                # старое имя Miro, редиректит на miro.com
+
 # IONOS: сайт, региональные страницы входа и CDN панели.
 ionos.com
 ionos.de
