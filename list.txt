@@ -603,6 +603,8 @@ middlewareinventory.com
 mignews.com
 mintmobile.com
 miracleptr.wordpress.com
+miro.com
+mirostatic.com
 mixcloud.com
 mmcdn.com
 modrinth.com
@@ -816,6 +818,7 @@ rbxinfra.net
 reactflow.dev
 realbooru.com
 realist.online
+realtimeboard.com
 recraft.ai
 reddxxx.com
 redgifs.com
