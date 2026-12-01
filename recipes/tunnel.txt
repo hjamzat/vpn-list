@@ -9,6 +9,10 @@ itdog:Services/roblox
 itdog:Services/telegram
 v2fly:perplexity
 
+# Cloudflare Workers: напрямую из РФ Cloudflare глохнет после ~16 КБ.
+# pages.dev уже приходит из itdog, подсети Cloudflare целиком не берём (Discord).
+workers.dev
+
 # IONOS: сайт, региональные страницы входа и CDN панели.
 ionos.com
 ionos.de
