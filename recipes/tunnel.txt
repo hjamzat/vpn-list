@@ -1,0 +1,25 @@
+# list.txt — режим «через туннель только эти адреса».
+# Заблокированные в РФ и недоступные из РФ сервисы.
+# Источники описаны в build.py. Строка с "-" исключает источник или домен.
+
+itdog:Russia/inside-raw          # базовый список заблокированного
+itdog:Services/google_ai         # Gemini, AI Studio
+itdog:Services/google_play
+itdog:Services/roblox
+itdog:Services/telegram
+v2fly:perplexity
+
+itdog:Subnets/IPv4/telegram
+itdog:Subnets/IPv4/meta
+itdog:Subnets/IPv4/twitter
+itdog:Subnets/IPv4/roblox
+4.207.247.0/24                   # игра (Microsoft Azure, Дублин)
+
+# Discord и всё вокруг него идёт через zapret
+-itdog:Services/discord
+-7tv.app
+-7tv.io
+-zendesk.com
+
+-connectivitycheck.gstatic.com   # проверка интернета на Android: только напрямую
+-opentrackr.org                  # публичный торрент-трекер: жалобы прилетят хостеру

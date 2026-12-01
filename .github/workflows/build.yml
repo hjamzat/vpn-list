@@ -2,43 +2,35 @@ name: build
 on:
   schedule: [{cron: "0 4 * * *"}]
   workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: "Publish even if a list shrinks by more than 15%"
+        type: boolean
+        default: false
   push:
-    paths: [extra.txt, exclude.txt, .github/workflows/**]
+    paths: [build.py, recipes/**, .github/workflows/**]
 permissions: {contents: write}
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: build list
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: build lists
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink && '1' || '0' }}
         run: |
-          set -euo pipefail
-          B=https://raw.githubusercontent.com/itdoginfo/allow-domains/main
-          F=https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/main/lists
-          fetch() { curl -sfL --retry 3 "$1" || { echo "fetch failed: $1" >&2; exit 1; }; }
-          clean() { tr -d '\r' | sed 's/#.*//; s/[[:space:]]//g' | grep -v '^$' || true; }
-
-          { fetch $F/list-general.txt; cat exclude.txt 2>/dev/null || true; } \
-            | clean | sed 's/^\^//; s/^\.//' | sort -u > zapret.txt
-
-          { fetch $B/Russia/inside-raw.lst | grep -v '^\.' || true
-            for n in telegram meta twitter; do fetch $B/Subnets/IPv4/$n.lst; echo; done
-            cat extra.txt 2>/dev/null || true
-          } | clean > raw.txt
-
-          awk 'NR==FNR { ex[$0]=1; next }
-               /^[0-9.]+(\/[0-9]+)?$/ { if (!seen[$0]++) print; next }
-               { d=$0; skip=0
-                 while (1) { if (d in ex) { skip=1; break }
-                             i=index(d,"."); if (!i) break; d=substr(d,i+1) }
-                 if (!skip && !seen[$0]++) print }' zapret.txt raw.txt > list.txt
-
-          echo "zapret domains: $(wc -l < zapret.txt), final list: $(wc -l < list.txt)"
-          [ "$(wc -l < list.txt)" -gt 1000 ] || { echo "list too short"; exit 1; }
-          rm -f zapret.txt raw.txt
+          set -o pipefail
+          python3 build.py | tee summary.txt
       - name: commit
         run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
-          git add list.txt
-          git diff --cached --quiet || (git commit -m update && git push)
+          git add list.txt direct.txt
+          if ! git diff --cached --quiet; then
+            { echo "update: $(grep -E '^[a-z]+\.txt:' summary.txt | sed -E 's/^([a-z]+\.txt):.*; (\+[0-9]+ -[0-9]+)$/\1 \2/' | paste -sd ',' - | sed 's/,/, /g')"
+              echo; cat summary.txt; } > msg.txt
+            git commit -F msg.txt && git push
+          fi
+          rm -f summary.txt msg.txt
