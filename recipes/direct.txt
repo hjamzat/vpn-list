@@ -12,4 +12,10 @@ itdog:Russia/outside-raw         # открываются только из РФ
 url:https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt
 geoip:ru                         # все российские подсети
 
+# В обратном режиме Discord тоже должен идти напрямую (через zapret).
+itdog:Services/discord
+7tv.app
+7tv.io
+zendesk.com
+
 -list:list.txt                   # заблокированное всегда идёт через туннель
