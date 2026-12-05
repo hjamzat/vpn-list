@@ -820,6 +820,10 @@ realbooru.com
 realist.online
 realtimeboard.com
 recraft.ai
+redd.it
+reddit.com
+redditmedia.com
+redditstatic.com
 reddxxx.com
 redgifs.com
 redis.io
