@@ -1,24 +1,27 @@
-# list.txt — режим «через туннель только эти адреса».
-# Заблокированные в РФ и недоступные из РФ сервисы.
-# Источники описаны в build.py. Строка с "-" исключает источник или домен.
+# Only these destinations use the VPN.
 
-itdog:Russia/inside-raw          # базовый список заблокированного
-itdog:Services/google_ai         # Gemini, AI Studio
+itdog:Russia/inside-raw
+itdog:Services/google_ai
 itdog:Services/google_play
 itdog:Services/roblox
 itdog:Services/telegram
 v2fly:perplexity
 
-# Cloudflare Workers: напрямую из РФ Cloudflare глохнет после ~16 КБ.
-# pages.dev уже приходит из itdog, подсети Cloudflare целиком не берём (Discord).
+# Cloudflare Workers without routing all Cloudflare IPs.
 workers.dev
 
-# Miro: сам закрывает доступ из РФ (санкции, 403 от CloudFront).
+# Miro and its former domain.
 miro.com
 mirostatic.com
-realtimeboard.com                # старое имя Miro, редиректит на miro.com
+realtimeboard.com
 
-# IONOS: сайт, региональные страницы входа и CDN панели.
+# Reddit app and media.
+reddit.com
+redd.it
+redditstatic.com
+redditmedia.com
+
+# IONOS sites, dashboard CDN, and AS8560.
 ionos.com
 ionos.de
 ionos.es
@@ -28,21 +31,19 @@ ionos.ca
 ionos.mx
 ionos.co.uk
 ce1.uicdn.net
-
-# IONOS SE: обновляемые префиксы AS8560, в том числе VPS по IP без DNS.
 url:https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/8560/ipv4-aggregated.txt
 
 itdog:Subnets/IPv4/telegram
 itdog:Subnets/IPv4/meta
 itdog:Subnets/IPv4/twitter
 itdog:Subnets/IPv4/roblox
-4.207.247.0/24                   # игра (Microsoft Azure, Дублин)
+4.207.247.0/24  # Game servers
 
-# Discord и всё вокруг него идёт через zapret
+# Keep Discord on the zapret path.
 -itdog:Services/discord
 -7tv.app
 -7tv.io
 -zendesk.com
 
--connectivitycheck.gstatic.com   # проверка интернета на Android: только напрямую
--opentrackr.org                  # публичный торрент-трекер: жалобы прилетят хостеру
+-connectivitycheck.gstatic.com  # Android connectivity check
+-opentrackr.org  # Public BitTorrent tracker

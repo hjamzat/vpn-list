@@ -1,21 +1,14 @@
-# direct.txt — режим «через туннель всё, кроме этих адресов».
-# Российские сервисы, ресурсы, доступные только из РФ, и белые списки
-# мобильного интернета идут напрямую.
-#
-# Зоны .ru/.su/.рф целиком не берём: в них есть заблокированные сайты
-# (novayagazeta.ru, tvrain.ru и др.), и в этом режиме они бы не открылись.
-# Российские сайты на этих зонах ловятся по IP (geoip:ru), а .ru на
-# зарубежном хостинге просто идёт через туннель.
+# These destinations bypass the VPN. Use geoip:ru, not whole TLDs.
 
-v2fly:category-ru                # российские сервисы, в т.ч. на .com/.net
-itdog:Russia/outside-raw         # открываются только из РФ
+v2fly:category-ru
+itdog:Russia/outside-raw
 url:https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt
-geoip:ru                         # все российские подсети
+geoip:ru
 
-# В обратном режиме Discord тоже должен идти напрямую (через zapret).
+# Keep Discord on the zapret path.
 itdog:Services/discord
 7tv.app
 7tv.io
 zendesk.com
 
--list:list.txt                   # заблокированное всегда идёт через туннель
+-list:list.txt  # Tunnel routes take precedence.

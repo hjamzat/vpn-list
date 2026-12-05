@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-"""Build GL.iNet VPN policy lists from recipes in recipes/.
+"""Build GL.iNet policy lists. Each recipe line is a domain, IPv4 CIDR, or source.
 
-Each recipe line is one source, one domain or one IPv4 CIDR; a leading "-"
-excludes it instead. "#" starts a comment. Sources:
-
-  itdog:<path>   itdoginfo/allow-domains <path>.lst (domains or subnets)
-  v2fly:<tag>    v2fly/domain-list-community tag, includes resolved;
-                 regexp/keyword entries and @ads entries are skipped
-  geoip:<cc>     Loyalsoldier/geoip country list (IPv4 only)
-  url:<url>      any plain list, one domain or CIDR per line
-  list:<file>    an output built earlier in this run (e.g. -list:list.txt)
-
-A domain covers all its subdomains (dnsmasq semantics on GL.iNet). Whole
-TLDs (single labels) are kept only when written literally in a recipe.
-The build fails, and nothing is published, if a source cannot be fetched or
-is empty, or if an output shrinks by more than MAX_SHRINK (set
-ALLOW_SHRINK=1 to accept a big drop on purpose).
+Sources: itdog:<path>, v2fly:<tag>, geoip:<country>, url:<url>, list:<earlier output>.
+Use '-' to exclude an entry and '#' for comments. Only literal entries can add TLDs.
+Empty or unavailable sources fail the build. ALLOW_SHRINK=1 allows drops over 15%.
 """
 import ipaddress
 import os
@@ -70,7 +58,7 @@ def plain_lines(text):
 
 
 def v2fly(tag, want=(), unwanted=(), seen=None):
-    """Yield domains of a domain-list-community tag (domain:/full:/plain)."""
+    """Expand a geosite tag and its includes, skipping ads."""
     seen = set() if seen is None else seen
     if tag in seen:
         return
@@ -93,7 +81,7 @@ def v2fly(tag, want=(), unwanted=(), seen=None):
 
 
 def expand(token):
-    """Return the raw entries (strings) of one recipe token."""
+    """Resolve a source, or return None for a literal."""
     if token.startswith("itdog:"):
         return list(plain_lines(fetch(ITDOG + token[6:] + ".lst")))
     if token.startswith("v2fly:"):
@@ -105,11 +93,10 @@ def expand(token):
     if token.startswith("list:"):
         doms, nets = built[token[5:]]
         return sorted(doms) + [str(n) for n in nets]
-    return None  # a literal
+    return None
 
 
 def classify(entry, literal):
-    """Return ("d", domain) / ("n", network) / None for one raw entry."""
     e = entry.strip().lower().rstrip(".")
     try:
         net = ipaddress.ip_network(e, strict=False)
