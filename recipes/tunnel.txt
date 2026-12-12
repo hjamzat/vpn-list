@@ -2,10 +2,12 @@
 
 itdog:Russia/inside-raw
 itdog:Services/google_ai
+v2fly:google-gemini
 itdog:Services/google_play
 itdog:Services/roblox
 itdog:Services/telegram
 v2fly:perplexity
+islamqa.info
 
 # Cloudflare Workers without routing all Cloudflare IPs.
 workers.dev
