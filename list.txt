@@ -12,6 +12,7 @@ a-vrv.akamaized.net
 abercrombie.com
 abook-club.ru
 academy.terrasoft.ua
+accounts.google.com
 activatica.org
 adguard-vpn.com
 adguard.com
@@ -361,6 +362,7 @@ freeimages.com
 freemedia.io
 freeones.com
 fxnetworks.com
+g.ai
 g2a.com
 gagadget.com
 gamedistribution.com
