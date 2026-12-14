@@ -9,6 +9,9 @@ itdog:Services/telegram
 v2fly:perplexity
 islamqa.info
 
+# Google sign-in: Gemini web needs the session issued from the same exit.
+accounts.google.com
+
 # Cloudflare Workers without routing all Cloudflare IPs.
 workers.dev
 
