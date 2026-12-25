@@ -27,6 +27,7 @@ agents.media
 ahrefs.com
 ai-chat.bsg.brave.com
 ai.com
+ai.dev
 ai.google.dev
 ai.studio
 aicode.googleapis.com
