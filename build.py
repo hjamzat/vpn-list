@@ -18,6 +18,7 @@ V2FLY = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/da
 GEOIP = "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/"
 MAX_SHRINK = 0.15
 MIN_PREFIX = 8  # refuse anything wider than a /8
+RETRY_DELAYS = (5, 15, 30, 60, 120, 120)  # seconds; rides out GitHub 503s
 
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")
 _cache = {}
@@ -29,7 +30,8 @@ def fetch(url):
     if url in _cache:
         return _cache[url]
     last = None
-    for attempt in range(3):
+    for delay in (0, *RETRY_DELAYS):
+        time.sleep(delay)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "vpn-list-build"})
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -38,7 +40,9 @@ def fetch(url):
             return text
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(2 * (attempt + 1))
+            if getattr(e, "code", None) == 404:
+                break
+            print(f"retry: {url}: {e}", file=sys.stderr)
     sys.exit(f"fetch failed: {url}: {last}")
 
 
