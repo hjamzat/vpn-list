@@ -996,6 +996,7 @@ startpage.com
 static.lostfilm.top
 statology.org
 steamstat.info
+stitch.googleapis.com
 stitch.withgoogle.com
 strana.news
 strana.today
