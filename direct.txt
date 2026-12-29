@@ -234,6 +234,7 @@ blanc.ru
 bm-bank.ru
 bmwbank.ru
 boc.ru
+bonuscake.ru
 book-catalog.ru
 book1917.live
 booking-tec.ru
@@ -326,7 +327,6 @@ consultant.ru
 coolera.ru
 copymonkey.app
 corp.express
-counter.yadro.ru
 cplsb.ru
 crazedns.ru
 credistory.ru
@@ -513,6 +513,7 @@ esrt.website
 etna.ai
 etradebook.ru
 eurasiadaily.su
+eventtrace.ru
 evotor.ru
 evrasia.rest
 evrofinance.ru
@@ -913,6 +914,7 @@ lerna.ru
 leroymerlin.ru
 letai.ru
 lexgarant.com
+li.ru
 lifestyle-tec.ru
 ligadobra.ru
 ligastavok-csr.ru
@@ -920,6 +922,7 @@ ligastavok.ru
 lipetsk.ru
 list.ru
 litres.ru
+liveinternet.ru
 lizaalert.org
 lockobank.ru
 lovina.app
@@ -947,6 +950,8 @@ mcc250.pub.3gppnetwork.org
 mcs.st
 mcx.ru
 medflex.ru
+mediametrics.ru
+mediascope.net
 mediumquality.ru
 medlock.ru
 medrocket.me
@@ -1320,6 +1325,7 @@ reg.com
 reg.ru
 regard.ru
 regionvideo.ru
+regprivate.ru
 rencapbank.ru
 rencredit.ru
 renins.com
@@ -1714,6 +1720,7 @@ tischenko.su
 tiwi.pro
 tkbbank.ru
 tmiaf.ru
+tns-counter.ru
 tochka-tech.com
 tochka.com
 tok.media
@@ -1921,6 +1928,7 @@ walderis.ru
 wallberis.ru
 warehouse.domains
 watchingthehawks.com
+wavesend.ru
 wb-bank.ru
 wb-basket.ru
 wb-cloud.ru
@@ -2092,6 +2100,9 @@ xn--h1ao.site
 ya.cc
 ya.ru
 yadi.sk
+yadro.com
+yadro.ru
+yadrocom.ru
 yaklass.ru
 yakutia.ru
 yamal.ru
